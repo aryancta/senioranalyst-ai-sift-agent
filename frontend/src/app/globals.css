@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+@layer base {
+  :root {
+    --background: 220 65% 3.5%;
+    --foreground: 220 10% 95%;
+    --card: 220 65% 4%;
+    --card-foreground: 220 10% 95%;
+    --popover: 220 65% 4%;
+    --popover-foreground: 220 10% 95%;
+    --primary: 188 96% 45%;
+    --primary-foreground: 220 65% 4%;
+    --secondary: 220 10% 15%;
+    --secondary-foreground: 220 10% 90%;
+    --muted: 220 10% 15%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 243 75% 59%;
+    --accent-foreground: 220 10% 95%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 220 10% 95%;
+    --border: 220 10% 20%;
+    --input: 220 10% 15%;
+    --ring: 188 96% 45%;
+    --radius: 0.5rem;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground;
+}
+
+/* Custom classes */
+.glass {
+  @apply bg-card/80 backdrop-blur-sm border border-border/50;
+}
+
+.glow {
+  box-shadow: 0 0 20px -5px hsl(var(--primary));
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Evidence graph styles */
+.evidence-node {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.evidence-node:hover {
+  stroke-width: 3px;
+}
+
+.evidence-edge {
+  stroke: hsl(var(--border));
+  stroke-width: 1px;
+  marker-end: url(#arrowhead);
+}
+
+.evidence-edge.highlighted {
+  stroke: hsl(var(--primary));
+  stroke-width: 2px;
+}

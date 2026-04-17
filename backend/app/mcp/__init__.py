@@ -1,0 +1,1 @@
+"""MCP client package for SANS SIFT integration."""
