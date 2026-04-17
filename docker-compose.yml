@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  senioranalyst-ai:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    environment:
+      - DATABASE_URL=sqlite:////app/data/senioranalyst.db
+      - USE_MOCK_MCP=true
+      - DEBUG=false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  data:
+  outputs:
+  logs:
